@@ -1,0 +1,114 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Sistema de Gerenciamento de Veículos</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+    <div class="container">
+        <header>
+            <h1>🚗 Sistema de Gerenciamento de Veículos</h1>
+            <p>Gerencie veículos e verifique sua regularidade</p>
+            <div class="demo-notice">
+                <strong>📍 Versão Demo:</strong> Esta é uma versão demonstrativa usando dados mock. 
+                <a href="https://github.com/AugustoArand/sistema-gerenciamento-regularidade-veiculos" target="_blank">
+                    Ver código completo com backend Node.js
+                </a>
+            </div>
+        </header>
+
+        <main>
+            <section class="statistics">
+                <h2>Estatísticas</h2>
+                <div class="stats-grid" id="statsGrid">
+                    <div class="stat-card">
+                        <h3>Total de Veículos</h3>
+                        <span class="stat-number" id="totalVehicles">-</span>
+                    </div>
+                    <div class="stat-card regular">
+                        <h3>Veículos Regulares</h3>
+                        <span class="stat-number" id="regularVehicles">-</span>
+                    </div>
+                    <div class="stat-card irregular">
+                        <h3>Veículos Irregulares</h3>
+                        <span class="stat-number" id="irregularVehicles">-</span>
+                    </div>
+                    <div class="stat-card">
+                        <h3>% Regularidade</h3>
+                        <span class="stat-number" id="regularityPercentage">-</span>
+                    </div>
+                </div>
+            </section>
+
+            <section class="vehicle-form">
+                <h2>Cadastrar Novo Veículo</h2>
+                <form id="vehicleForm">
+                    <div class="form-row">
+                        <input type="text" id="marca" placeholder="Marca" required>
+                        <input type="text" id="modelo" placeholder="Modelo" required>
+                        <input type="number" id="ano" placeholder="Ano" required>
+                    </div>
+                    <div class="form-row">
+                        <input type="text" id="placa" placeholder="Placa (ABC-1234)" required>
+                        <input type="text" id="cor" placeholder="Cor">
+                        <input type="text" id="proprietario" placeholder="Proprietário" required>
+                    </div>
+                    <button type="submit">Cadastrar Veículo</button>
+                </form>
+            </section>
+
+            <section class="vehicle-list">
+                <h2>Lista de Veículos</h2>
+                <div class="filters">
+                    <select id="statusFilter">
+                        <option value="">Todos os Status</option>
+                        <option value="REGULAR">Regular</option>
+                        <option value="IRREGULAR">Irregular</option>
+                    </select>
+                    <input type="text" id="proprietarioFilter" placeholder="Filtrar por proprietário">
+                    <button id="applyFilters">Filtrar</button>
+                    <button id="clearFilters">Limpar</button>
+                </div>
+                <div id="vehiclesList"></div>
+            </section>
+        </main>
+    </div>
+
+    <!-- Modais -->
+    <div id="documentsModal" class="modal">
+        <div class="modal-content">
+            <span class="close">&times;</span>
+            <h2>Atualizar Documentos</h2>
+            <form id="documentsForm">
+                <label>
+                    <input type="checkbox" id="licenciamento"> Licenciamento em dia
+                </label>
+                <label>
+                    <input type="checkbox" id="seguro"> Seguro obrigatório em dia
+                </label>
+                <label>
+                    <input type="checkbox" id="ipva"> IPVA em dia
+                </label>
+                <button type="submit">Atualizar Documentos</button>
+            </form>
+        </div>
+    </div>
+
+    <div id="fineModal" class="modal">
+        <div class="modal-content">
+            <span class="close">&times;</span>
+            <h2>Adicionar Multa</h2>
+            <form id="fineForm">
+                <input type="text" id="descricaoMulta" placeholder="Descrição da multa" required>
+                <input type="number" id="valorMulta" placeholder="Valor (R$)" step="0.01" required>
+                <input type="date" id="dataMulta">
+                <button type="submit">Adicionar Multa</button>
+            </form>
+        </div>
+    </div>
+
+    <script src="app-static.js"></script>
+</body>
+</html>
